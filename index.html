@@ -67,7 +67,8 @@ function send(){
  if(!qtys.some(q=>q>0))return alert("මුලින්ම item එකක් තෝරන්න");
  let msg="*NEW ORDER - Senadera Stores*\n\n";
  items.forEach((it,i)=>{if(qtys[i]>0)msg+=`• ${it[1]} x ${qtys[i]}\n`;});
- msg+="\nමේ item වල ගණන් සහ delivery ගාණ කියන්න පුළුවන්ද?\n";
+msg+="\nගණන්:\n";items.forEach((it,i)=>{if(qtys[i]>0)msg+=`• ${it[1]} = රු. ${it[2]*qtys[i]}\n`;});
+msg+="\n*මුළු එකතුව: රු. "+items.reduce((s,it,i)=>s+it[2]*qtys[i],0)+"*\n"; msg+="\nමේ item වල ගණන් සහ delivery ගාණ කියන්න පුළුවන්ද?\n";
  msg+="\n👤 නම: "+document.getElementById("cname").value;
  msg+="\n📞 Phone: "+document.getElementById("cphone").value;
  msg+="\n🏠 ලිපිනය: "+document.getElementById("caddr").value;
