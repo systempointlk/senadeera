@@ -55,7 +55,7 @@ let qtys=items.map(()=>0);
 function render(){
  document.getElementById("list").innerHTML=items.map((it,i)=>
  `<div class="prod"><img src="${it[0]}"><div class="in">
- <b>${it[1]}</b><small>ගාණ WhatsApp එකෙන් අහන්න</<small>රු. ${it[2]}</small>
+ <b>${it[1]}</b><small></<small>රු. ${it[2]}</small>
  <div class="qty"><button onclick="chg(${i},-1)">-</button>
  <span>${qtys[i]}</span>
  <button onclick="chg(${i},1)">+</button></div></div></div>`).join("");
