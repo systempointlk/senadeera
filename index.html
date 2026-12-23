@@ -10,7 +10,7 @@ body{margin:0;background:#fff7ed;padding:12px;color:#222}
 .top{text-align:center;background:linear-gradient(135deg,#0b2a4a,#ea580c);color:#fff;padding:22px 10px;border-radius:18px}
 .top h1{margin:0;font-size:30px}
 .card{background:#fff;border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 2px 8px #0001}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .prod{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #0002}
 .prod img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
 .prod .in{padding:10px}
@@ -30,7 +30,7 @@ input,textarea{width:100%;padding:12px;border-radius:10px;border:1.5px solid #dd
 <h1>🛍️ Senadeera Stores</h1>
 <p>Suranga<br>No 79, පළමු හරස් විදිය, හිඟුරක්ගොඩ<br>📞 076 076 6795<br>🚚 Islandwide Delivery | 💵 COD & Bank Deposit</p>
 </div>
-<div class="grid" id="list" style="margin-top:12px"></div>
+<div class="grid" id="list"></div>
 <div class="card">
 <h3>👤 ඔබේ විස්තර</h3>
 <input id="cname" placeholder="ඔබේ නම">
@@ -42,14 +42,14 @@ input,textarea{width:100%;padding:12px;border-radius:10px;border:1.5px solid #dd
 <a class="call" href="tel:0760766795">📞 Call කරන්න - 076 076 6795</a>
 <script>
 const items=[
-["1.jpg","5pc Glass Storage Box"],
-["2.jpg","ඉඳිආප්ප / මුරුක්කු මිරිකන යන්ත්‍රය - තල 16"],
-["3.jpg","Sealed Lunch Box"],
-["4.jpg","Kitchen Stand Knife"],
-["5.jpg","5pc Stainless Steel Bowl Set"],
-["6.jpg","Magic Mop & Basket"],
-["7.jpg","අතින් කරකන ඉඳිආප්ප / මුරුක්කු සාදනය - තල 6"],
-["8.jpg","Multifunction Rack"]
+["IMG-20261223-WA0061.jpg","5pc Glass Storage Box"],
+["IMG-20261223-WA0062.jpg","ඉඳිආප්ප / මුරුක්කු මිරිකන යන්ත්‍රය - තල 16"],
+["IMG-20261223-WA0063.jpg","Sealed Lunch Box"],
+["IMG-20261223-WA0064.jpg","Kitchen Stand Knife"],
+["IMG-20261223-WA0065.jpg","5pc Stainless Steel Bowl Set"],
+["IMG-20261223-WA0066.jpg","Magic Mop & Basket"],
+["IMG-20261223-WA0067.jpg","අතින් කරකන ඉඳිආප්ප / මුරුක්කු සාදනය - තල 6"],
+["IMG-20261223-WA0068.jpg","Multifunction Rack"]
 ];
 let qtys=items.map(()=>0);
 function render(){
