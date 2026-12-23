@@ -42,20 +42,20 @@ input,textarea{width:100%;padding:12px;border-radius:10px;border:1.5px solid #dd
 <a class="call" href="tel:0760766795">📞 Call කරන්න - 076 076 6795</a>
 <script>
 const items=[
-["IMG-20261223-WA0065.jpg","5pc Glass Storage Box"],
-["IMG-20261223-WA0066.jpg","ඉඳිආප්ප / මුරුක්කු මිරිකන යන්ත්‍රය - තල 16"],
-["IMG-20261223-WA0068.jpg","Sealed Lunch Box"],
-["IMG-20261223-WA0064.jpg","Kitchen Stand Knife"],
-["IMG-20261223-WA0061.jpg","5pc Stainless Steel Bowl Set"],
-["IMG-20261223-WA0067.jpg","Magic Mop & Basket"],
-["IMG-20261223-WA0063.jpg","අතින් කරකන ඉඳිආප්ප / මුරුක්කු සාදනය - තල 6"],
-["IMG-20261223-WA0062.jpg","Multifunction Rack"]
+["IMG-20261223-WA0065.jpg","5pc Glass Storage Box",2450],
+["IMG-20261223-WA0066.jpg","ඉඳිආප්ප / මුරුක්කු මිරිකන යන්ත්‍රය -තල 16",1850],
+["IMG-20261223-WA0068.jpg","Sealed Lunch Box",1650],
+["IMG-20261223-WA0064.jpg","Kitchen Stand Knife",1250],
+["IMG-20261223-WA0061.jpg","5pc Stainless SteelBowl Set",1950],
+["IMG-20261223-WA0067.jpg","Magic Mop &Basket",2850],
+["IMG-20261223-WA0063.jpg","අතින් කරකන ඉඳිආප්ප / මුරුක්කු සාදනය -තල 6",950],
+["IMG-20261223-WA0062.jpg","MultifunctionRack",3450],
 ];
 let qtys=items.map(()=>0);
 function render(){
  document.getElementById("list").innerHTML=items.map((it,i)=>
  `<div class="prod"><img src="${it[0]}"><div class="in">
- <b>${it[1]}</b><small>ගාණ WhatsApp එකෙන් අහන්න</small>
+ <b>${it[1]}</b><small>ගාණ WhatsApp එකෙන් අහන්න</<small>රු. ${it[2]}</small>
  <div class="qty"><button onclick="chg(${i},-1)">-</button>
  <span>${qtys[i]}</span>
  <button onclick="chg(${i},1)">+</button></div></div></div>`).join("");
@@ -65,7 +65,7 @@ function render(){
 function chg(i,d){qtys[i]=Math.max(0,qtys[i]+d);render();}
 function send(){
  if(!qtys.some(q=>q>0))return alert("මුලින්ම item එකක් තෝරන්න");
- let msg="*NEW ORDER - Senadeera Stores*\n\n";
+ let msg="*NEW ORDER - Senadera Stores*\n\n";
  items.forEach((it,i)=>{if(qtys[i]>0)msg+=`• ${it[1]} x ${qtys[i]}\n`;});
  msg+="\nමේ item වල ගණන් සහ delivery ගාණ කියන්න පුළුවන්ද?\n";
  msg+="\n👤 නම: "+document.getElementById("cname").value;
