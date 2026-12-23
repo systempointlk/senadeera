@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Senadeera Stores - Hingurakgoda</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#fff7ed;padding:12px;color:#222}
+.top{text-align:center;background:linear-gradient(135deg,#0b2a4a,#ea580c);color:#fff;padding:22px 10px;border-radius:18px}
+.top h1{margin:0;font-size:30px}
+.card{background:#fff;border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 2px 8px #0001}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prod{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #0002}
+.prod img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.prod .in{padding:10px}
+.prod b{font-size:14px}
+.prod small{display:block;color:#ea580c;margin:4px 0 8px}
+.qty{display:flex;align-items:center;justify-content:space-between}
+.qty button{width:38px;height:38px;border-radius:50%;border:0;background:#ea580c;color:#fff;font-size:22px}
+.qty span{font-weight:bold;font-size:19px}
+input,textarea{width:100%;padding:12px;border-radius:10px;border:1.5px solid #ddd;margin-top:7px;font-size:16px}
+.send{width:100%;background:#25D366;color:#fff;border:0;padding:17px;border-radius:14px;font-size:19px;font-weight:bold;margin-top:12px}
+.total{background:#ffedd5;text-align:center;font-weight:bold;padding:13px;border-radius:12px;margin-top:12px}
+.call{display:block;text-align:center;background:#222;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="top">
+<h1>🛍️ Senadeera Stores</h1>
+<p>Suranga<br>No 79, පළමු හරස් විදිය, හිඟුරක්ගොඩ<br>📞 076 076 6795<br>🚚 Islandwide Delivery | 💵 COD & Bank Deposit</p>
+</div>
+<div class="grid" id="list" style="margin-top:12px"></div>
+<div class="card">
+<h3>👤 ඔබේ විස්තර</h3>
+<input id="cname" placeholder="ඔබේ නම">
+<input id="cphone" placeholder="Phone number එක">
+<textarea id="caddr" placeholder="ලිපිනය / Address"></textarea>
+</div>
+<div class="total" id="total">තෝරපු item: 0</div>
+<button class="send" onclick="send()">📲 WhatsApp එකෙන් Order කරන්න</button>
+<a class="call" href="tel:0760766795">📞 Call කරන්න - 076 076 6795</a>
+<script>
+const items=[
+["1.jpg","5pc Glass Storage Box"],
+["2.jpg","ඉඳිආප්ප / මුරුක්කු මිරිකන යන්ත්‍රය - තල 16"],
+["3.jpg","Sealed Lunch Box"],
+["4.jpg","Kitchen Stand Knife"],
+["5.jpg","5pc Stainless Steel Bowl Set"],
+["6.jpg","Magic Mop & Basket"],
+["7.jpg","අතින් කරකන ඉඳිආප්ප / මුරුක්කු සාදනය - තල 6"],
+["8.jpg","Multifunction Rack"]
+];
+let qtys=items.map(()=>0);
+function render(){
+ document.getElementById("list").innerHTML=items.map((it,i)=>
+ `<div class="prod"><img src="${it[0]}"><div class="in">
+ <b>${it[1]}</b><small>ගාණ WhatsApp එකෙන් අහන්න</small>
+ <div class="qty"><button onclick="chg(${i},-1)">-</button>
+ <span>${qtys[i]}</span>
+ <button onclick="chg(${i},1)">+</button></div></div></div>`).join("");
+ document.getElementById("total").innerText=
+ "තෝරපු item ගාණ: "+qtys.reduce((a,b)=>a+b,0);
+}
+function chg(i,d){qtys[i]=Math.max(0,qtys[i]+d);render();}
+function send(){
+ if(!qtys.some(q=>q>0))return alert("මුලින්ම item එකක් තෝරන්න");
+ let msg="*NEW ORDER - Senadeera Stores*\n\n";
+ items.forEach((it,i)=>{if(qtys[i]>0)msg+=`• ${it[1]} x ${qtys[i]}\n`;});
+ msg+="\nමේ item වල ගණන් සහ delivery ගාණ කියන්න පුළුවන්ද?\n";
+ msg+="\n👤 නම: "+document.getElementById("cname").value;
+ msg+="\n📞 Phone: "+document.getElementById("cphone").value;
+ msg+="\n🏠 ලිපිනය: "+document.getElementById("caddr").value;
+ window.open("https://wa.me/94760766795?text="+encodeURIComponent(msg),"_blank");
+}
+render();
+</script>
+</body>
+</html>
